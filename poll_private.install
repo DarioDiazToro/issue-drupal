@@ -1,0 +1,46 @@
+<?php
+
+/**
+ * Implements hook_schema().
+ */
+function poll_private_schema() {
+    $schema['poll_private_tokens'] = [
+        'description' => 'Almacena tokens y correos para encuestas privadas.',
+        'fields' => [
+            'id' => [
+                'type' => 'serial',
+                'not null' => TRUE,
+                'description' => 'ID único del registro.',
+            ],
+            'poll_id' => [
+                'type' => 'int',
+                'not null' => TRUE,
+                'description' => 'ID de la encuesta asociada.',
+            ],
+            'email' => [
+                'type' => 'varchar',
+                'length' => 255,
+                'not null' => TRUE,
+                'description' => 'Correo electrónico del usuario.',
+            ],
+            'token' => [
+                'type' => 'varchar',
+                'length' => 255,
+                'not null' => TRUE,
+                'description' => 'Token único para acceder a la encuesta.',
+            ],
+            'used' => [
+                'type' => 'int',
+                'size' => 'tiny',
+                'not null' => TRUE,
+                'default' => 0,
+                'description' => 'Indica si el token ya fue usado (0: no, 1: sí).',
+            ],
+        ],
+        'primary key' => ['id'],
+        'unique keys' => [
+            'token' => ['token'],
+        ],
+    ];
+    return $schema;
+}

@@ -1,0 +1,13 @@
+name: Poll private
+type: module
+core_version_requirement: ^9 || ^10 || ^11
+description: 'Extend the Poll module to allow private surveys with token access.'
+package: Other
+configure: poll.settings
+dependencies:
+  - poll:poll
+
+# Information added by Drupal.org packaging script on 2025-03-28
+version: '1.0.0'
+project: 'poll'
+datestamp: 1743192842

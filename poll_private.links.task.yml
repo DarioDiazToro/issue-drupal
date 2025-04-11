@@ -1,0 +1,5 @@
+poll_private.task:
+  route_name: poll.private
+  title: 'Private Access'
+  base_route: entity.poll.canonical
+  weight: 20

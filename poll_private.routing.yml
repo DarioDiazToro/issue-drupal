@@ -1,0 +1,39 @@
+poll.private:
+  path: '/poll/{poll}/private'
+  defaults:
+    _form: '\Drupal\poll_private\Form\PollPrivateManageForm'
+    _title: 'Private Access'
+  requirements:
+    _permission: 'administer polls'
+  options:
+    parameters:
+      poll:
+        type: entity:poll
+
+poll_private.token_resend:
+  path: '/poll/token/{token_id}/resend'
+  defaults:
+    _controller: '\Drupal\poll_private\Controller\PollPrivateTokenController::resend'
+    _title: 'Resend Token'
+  requirements:
+    _permission: 'administer polls'
+
+poll_private.token_delete:
+  path: '/poll/token/{token_id}/delete'
+  defaults:
+    _form: '\Drupal\poll_private\Form\PollPrivateTokenDeleteForm'
+    _title: 'Delete Token'
+  requirements:
+    _permission: 'administer polls'
+
+entity.poll.canonical:
+  path: '/poll/{poll}'
+  defaults:
+    _controller: '\Drupal\poll_private\Controller\PollPrivateViewController::view'
+    _title_callback: '\Drupal\poll\Controller\PollController::pollTitle'
+  requirements:
+    _entity_access: 'poll.view'
+  options:
+    parameters:
+      poll:
+        type: entity:poll

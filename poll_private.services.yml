@@ -1,0 +1,15 @@
+services:
+  poll_private.token_storage:
+    class: Drupal\poll_private\PollPrivateTokenStorage
+    arguments: ['@database']
+
+  poll_private.route_subscriber:
+    class: Drupal\poll_private\Routing\RouteSubscriber
+    tags:
+      - { name: event_subscriber }
+
+  poll_private.controller:
+    class: Drupal\poll_private\Controller\PollPrivateViewController
+    arguments: ['@entity_type.manager']
+    tags:
+      - { name: controller }

@@ -1,0 +1,57 @@
+<?php
+
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_help().
+ */
+function poll_private_help($route_name, \Drupal\Core\Routing\RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    case 'poll_private.list':
+      return '<p>' . t('Manage private polls and their access tokens.') . '</p>';
+    case 'poll_private.create':
+      return '<p>' . t('Create a new private poll by selecting an existing poll and assigning access tokens.') . '</p>';
+  }
+}
+
+/**
+ * Implements hook_local_tasks_alter().
+ */
+function poll_private_local_tasks_alter(&$local_tasks) {
+  // Agregar nueva pestaña, no sobrescribir la existente
+  $local_tasks['poll_private.access'] = [
+    '#theme' => 'menu_local_task',
+    '#link' => [
+      'title' => t('Private Access'),
+      'url' => Url::fromRoute('poll.private', ['poll' => \Drupal::routeMatch()->getParameter('poll')->id()]),
+    ],
+    '#weight' => 20,
+    '#access' => \Drupal::currentUser()->hasPermission('administer polls'),
+  ];
+}
+
+/**
+ * Implements hook_theme().
+ */
+function poll_private_theme() {
+  return [
+    'poll_private_already_voted' => [
+      'variables' => [
+        'poll' => NULL,
+      ],
+      'template' => 'poll-private-already-voted',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_insert().
+ */
+function poll_private_poll_vote_insert(\Drupal\Core\Entity\EntityInterface $entity) {
+  $poll_id = $entity->get('poll_id')->value;
+  $token = \Drupal::request()->query->get('token');
+
+  if ($token) {
+    \Drupal::service('poll_private.token_storage')->markTokenAsUsed($poll_id, $token);
+  }
+}
